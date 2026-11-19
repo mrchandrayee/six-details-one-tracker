@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07101f"><title>Order #4821 — Live delivery tracker</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="ambient"></div>
+<main class="app">
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">◈</span> northstar <small>DELIVERY</small></a>
+    <div class="top-actions"><span class="live-dot"></span> LIVE ORDER <button class="help" id="helpBtn">Help</button></div>
+  </header>
+
+  <div class="layout">
+    <section class="tracker">
+      <div class="order-head"><button class="back" aria-label="Back">‹</button><div><small>YOUR ORDER</small><h1>Order #4821</h1></div><span class="order-status">On the way</span></div>
+
+      <section class="arrival card focus-card" id="arrival">
+        <div class="section-kicker">01 / ARRIVAL TIME <span>LIVE ESTIMATE</span></div>
+        <div class="arrival-main"><div><small>Arriving in</small><strong>12–15 <i>min</i></strong><p>Usually by <b>7:42 PM</b> · updated live</p></div><div class="arrival-icon">⌁</div></div>
+        <div class="range-track"><div class="range-fill"></div><span class="range-pin"></span></div>
+        <div class="range-label"><span>12 min</span><span>15 min</span></div>
+        <div class="arrival-foot"><span class="pulse-mini"></span> Minutes left · not a fixed clock time</div>
+      </section>
+
+      <section class="journey card" id="journey">
+        <div class="section-kicker">02 / THE JOURNEY <span>4 STEPS</span></div>
+        <div class="steps" id="steps">
+          <button class="step done" data-step="0"><i>✓</i><span>Confirmed</span></button>
+          <button class="step done" data-step="1"><i>✓</i><span>Preparing</span></button>
+          <button class="step active" data-step="2"><i>3</i><span>On the way</span></button>
+          <button class="step" data-step="3"><i>4</i><span>Delivered</span></button>
+        </div>
+        <div class="journey-meta"><span id="stepMeta">3 of 4</span><small>steps shown · current one pulses</small><button id="advanceStep">Simulate next update →</button></div>
+      </section>
+
+      <section class="map-card card" id="liveMap">
+        <div class="section-kicker">03 / LIVE MAP <span>COURIER LOCATION</span></div>
+        <div class="map">
+          <svg class="roads" viewBox="0 0 600 280" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 48H600M0 112H600M0 180H600M0 244H600M70 0V280M165 0V280M260 0V280M355 0V280M450 0V280M545 0V280" />
+            <path d="M80 205H215V125H390V65H525" class="route-base"/>
+            <path d="M80 205H215V125H390V65H525" class="route-live" id="routeLive"/>
+          </svg>
+          <div class="map-point store"><span>⌂</span><small>STORE</small></div>
+          <div class="map-point home"><span>⌂</span><small>YOU</small></div>
+          <div class="courier-marker" id="courierMarker"><span>➤</span></div>
+          <div class="distance-pill"><b id="distance">1.2 km</b><small>away</small></div>
+          <div class="map-controls"><button id="moveCourier" title="Move courier">＋ Move</button><button id="resetCourier" title="Reset courier">↺</button></div>
+        </div>
+        <div class="map-caption"><span class="map-live"></span> Courier location updates live <b id="mapUpdated">Just now</b></div>
+      </section>
+
+      <section class="courier card" id="courier">
+        <div class="section-kicker">04 / THE COURIER <span>KNOW WHO'S AT THE DOOR</span></div>
+        <div class="courier-row">
+          <div class="avatar">M</div>
+          <div class="courier-info"><h2>Marco <span>★ 4.9</span></h2><p>Honda PCX <b>7KX 203</b></p></div>
+          <button class="round-action" id="callBtn" aria-label="Call courier">⌕</button>
+          <button class="round-action" id="messageBtn" aria-label="Message courier">▱</button>
+        </div>
+        <div class="courier-facts"><span>✓ Verified courier</span><span>★ 4.9 rating</span><span>▣ Plate 7KX 203</span></div>
+        <div class="contact-feedback" id="contactFeedback" aria-live="polite">Name, plate and rating — before the knock.</div>
+      </section>
+
+      <section class="receipt card" id="receipt">
+        <div class="section-kicker">05 / THE RECEIPT <span>ORDER SUMMARY</span></div>
+        <button class="receipt-toggle" id="receiptToggle" aria-expanded="false">
+          <span><b>3 items</b><i> · $24.80</i></span><strong id="receiptCount">1 row</strong><span class="chevron">⌄</span>
+        </button>
+        <div class="receipt-details" id="receiptDetails" hidden>
+          <div><span>Caesar salad</span><b>$14.20</b></div>
+          <div><span>Sparkling water</span><b>$5.60</b></div>
+          <div><span>Snacking nuts</span><b>$5.00</b></div>
+          <div class="receipt-total"><span>Total</span><b>$24.80</b></div>
+        </div>
+        <p class="receipt-note">The receipt folds into one row, so tracking stays on screen.</p>
+      </section>
+
+      <section class="note card" id="note">
+        <div class="section-kicker">06 / YOUR NOTE <span>DELIVERY INSTRUCTIONS</span></div>
+        <div class="note-content"><div class="note-icon">▤</div><div class="note-text"><blockquote id="noteText">“Leave at the door, please don't ring”</blockquote><p>▣ &nbsp; Photo on arrival</p></div><button class="edit-note" id="editNote">Edit</button></div>
+        <div class="note-edit" id="noteEdit" hidden><label for="noteInput">Your delivery note</label><textarea id="noteInput" rows="2">Leave at the door, please don't ring</textarea><div><button class="cancel" id="cancelNote">Cancel</button><button class="save" id="saveNote">Save note</button></div></div>
+        <div class="note-feedback" id="noteFeedback">The note is on screen, with Edit.</div>
+      </section>
+      <footer><span>ORDER TRACKER · DEMO</span><span>LAST SYNC <b>JUST NOW</b></span></footer>
+    </section>
+
+    <aside class="principles">
+      <div class="eyebrow">SCREEN TEARDOWN · ORDER TRACKING</div>
+      <h2>Six details.<br><em>One tracker.</em></h2>
+      <p class="aside-intro">A delivery experience designed around what people actually need to know.</p>
+      <a href="#arrival"><b>01</b><span><strong>Arrival time</strong><small>12–15 min left, not 7:42 PM</small></span><i>✓</i></a>
+      <a href="#journey"><b>02</b><span><strong>The journey</strong><small>4 steps, the current one pulses</small></span><i>✓</i></a>
+      <a href="#liveMap"><b>03</b><span><strong>Live map</strong><small>Courier moves live, 1.2 km left</small></span><i>✓</i></a>
+      <a href="#courier"><b>04</b><span><strong>The courier</strong><small>Name, plate and rating on screen</small></span><i>✓</i></a>
+      <a href="#receipt"><b>05</b><span><strong>The receipt</strong><small>Folded to one row, 3 items · $24.80</small></span><i>✓</i></a>
+      <a href="#note"><b>06</b><span><strong>Your note</strong><small>Instructions shown back, with Edit</small></span><i>✓</i></a>
+      <div class="aside-foot"><span>✦</span> Built around the delivery, not the dashboard.</div>
+    </aside>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
